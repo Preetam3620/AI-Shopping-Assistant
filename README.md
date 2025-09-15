@@ -1,246 +1,367 @@
 # Rufus Commerce Agent 🛒
 
-A sophisticated AI-powered shopping assistant built with LangGraph that provides conversational product recommendations, text-based search, and image-based product discovery.
+A sophisticated AI-powered commerce agent built with LangGraph that provides conversational product recommendations, text-based search, and image-based product discovery. 
 
 ## 🌟 Features
 
-### 1. General Conversation
-- Natural conversation with the AI assistant
-- Learn about capabilities and features
-- Friendly, helpful responses to general questions
+### 🗣️ **General Conversation**
+- Natural dialogue with AI shopping assistant
+- Capability explanations and feature discovery
+- Friendly, context-aware responses
 
 **Examples:**
-- "Hello! What can you do?"
-- "What's your name?"
-- "How can you help me shop?"
+```
+• "Hello! What can you do?"
+• "What's your name?"
+• "How can you help me shop?"
+```
 
-### 2. Text-Based Product Recommendations
-- Intelligent product search using natural language
-- Multi-faceted search (category, brand, use case, price)
-- Smart ranking and relevance scoring
+### 🔍 **Text-Based Search**
+- Natural language product search
+- Smart keyword matching and filtering
+- Relevant product recommendations
+- Support for brand, category, and price queries
 
 **Examples:**
-- "Recommend running shoes"
-- "Find me a Nike t-shirt for sports"
-- "Show me headphones under $200"
-- "I need a water bottle for hiking"
+```
+• "Find Nike running shoes under $200"
+• "Show me women's jeans in black"
+• "Recommend headphones for travel"
+• "I need a waterproof jacket for hiking"
+```
 
-### 3. Image-Based Product Search
+### 📸 **Image-Based Product Discovery**
 - Upload product images to find similar items
-- Advanced computer vision analysis
-- Visual similarity matching with catalog products
+- GPT-4o vision analysis for detailed product understanding
+- Visual similarity matching across catalog
+- Structured feature extraction (brand, color, style, type)
 
 **Examples:**
-- Upload a shoe image → Find similar shoes
-- Upload clothing → Get style recommendations
-- Upload electronics → Find comparable products
+```
+• Upload shoe photo → Find similar footwear
+• Upload clothing → Get style recommendations  
+• Upload electronics → Discover comparable products
+```
+
+### 🧠 **Intelligent Context Management**
+- Persistent conversation memory within sessions
+- Product-specific follow-up questions
+- Smart context preservation during new searches
+- Session isolation for multi-user environments
+
+**Examples:**
+```
+User: "Find running shoes"
+Agent: [Shows 3 shoe options]
+User: "Tell me about the Nike ones"
+Agent: [Focuses on Nike product with details]
+```
 
 ## 🏗️ Architecture
 
-### LangGraph Workflow
-```
-User Input → Intent Classification → Dynamic Routing:
-├── General Conversation → Friendly Response
-├── Text Search → Product Search → Recommendations  
-└── Image Search → Visual Analysis → Similar Products
+### System Design Overview
+
+```mermaid
+graph TD
+    A[User Input] --> B[Intent Classification]
+    B --> C{Route Decision}
+    C -->|Conversation| D[Conversation Handler]
+    C -->|Text Search| E[Text Search Handler]
+    C -->|Image Search| F[Image Search Handler]
+    
+    E --> G[Product Search]
+    G --> H[Response Generation]
+    
+    F --> I[Image Analysis]
+    I --> J[Feature Extraction]
+    J --> K[Similarity Matching]
+    K --> H
+    
+    D --> H
+    H --> L[User Response]
 ```
 
 ### Core Components
 
-- **Agent State**: Manages conversation context, search results, and user preferences
-- **Intent Classifier**: Routes user queries to appropriate handlers
-- **Product Catalog**: JSON-based product database with comprehensive search
-- **Conversation Handler**: Manages general chat and capability explanations
-- **Text Search Handler**: Processes natural language product queries
-- **Image Search Handler**: Analyzes uploaded images and finds similar products
+#### **🎯 LangGraph Orchestration**
+- **State Management**: Tracks conversation history and product context
+- **Dynamic Routing**: Routes to conversation, search, or image handlers
+- **Workflow Design**: Modular node-based processing
 
-### Technology Stack
-- **LangGraph**: Agent orchestration and workflow management
-- **LangChain**: LLM integration and message handling
-- **OpenAI GPT-4o**: Language model with vision capabilities
-- **Python**: Core implementation language
+#### **🔍 Product Search**
+- **Text Search**: Keyword matching with relevance scoring
+- **Image Analysis**: GPT-4o vision for product feature extraction
+- **Smart Filtering**: Category, brand, and price-based matching
 
-## 📦 Product Catalog
+## 🛠️ Technology Stack
 
-The agent includes a comprehensive product catalog with 8 sample products across multiple categories:
+### **Core Framework**
+- **[LangGraph](https://github.com/langchain-ai/langgraph)** - Agent orchestration and workflow management
+  - *Why chosen*: Enables complex, stateful agent workflows with dynamic routing
+- **[LangChain](https://python.langchain.com/)** - LLM integration and message handling
+  - *Why chosen*: Robust ecosystem for LLM applications with extensive tool support
+- **[OpenAI GPT-4o](https://openai.com/gpt-4)** - Language and vision model
+  - *Why chosen*: State-of-the-art performance for both text and image understanding
 
-### Categories Available
-- **Footwear**: Running shoes, casual shoes
-- **Clothing**: T-shirts, jeans, jackets, activewear
-- **Electronics**: Smartphones, headphones  
-- **Accessories**: Water bottles, bags
+### **API & Web Framework**
+- **[Gradio](https://gradio.app/)** - Interactive web interface
+  - *Why chosen*: Rapid prototyping of chat interfaces with minimal code
+- **[FastAPI](https://fastapi.tiangolo.com/)** - REST API with automatic documentation
+  - *Why chosen*: High performance, automatic OpenAPI docs, type validation
 
-### Product Data Structure
-Each product includes:
-- Basic info (name, brand, price, description)
-- Categorization (category, subcategory)
-- Attributes (colors, sizes, features)
-- Use cases and tags for smart search
-- Image references (placeholder structure)
+### **Data & Storage**
+- **JSON Catalog** - Product database with structured metadata
+  - *Why chosen*: Simple, version-controllable, easily extensible for prototyping
+- **In-Memory State** - Session and context management
+  - *Why chosen*: Low latency, suitable for demonstration purposes
 
 ## 🚀 Quick Start
 
-### 1. Installation
+### **1. Prerequisites**
+- Python 3.8 or higher
+- OpenAI API key
+- Git (for cloning)
+
+### **2. Installation**
 ```bash
 # Clone the repository
-cd palona-assignment
+git clone <repository-url>
+cd AI-Shopping-Assistant
+
+# Create virtual environment (recommended)
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Environment Setup
+### **3. Environment Configuration**
 ```bash
-# Copy environment template
-cp .env.example .env
+# Create environment file
+echo "OPENAI_API_KEY=your_actual_api_key_here" > .env
 
-# Edit .env and add your OpenAI API key
-OPENAI_API_KEY=your_api_key_here
+# Or copy from template
+cp .env.example .env
+# Edit .env with your API key
 ```
 
-### 3. Run Tests
+### **4. Verification**
 ```bash
-# Test all functionality
+# Test the installation
 python test_agent.py
 ```
 
-### 4. Start Interactive Chat
+## 🎮 Usage Guide
+
+### **💻 Command Line Interface**
 ```bash
-# Launch the chat interface
+# Start interactive chat
 python rufus_commerce_agent.py
 ```
 
-## 🎮 Usage Examples
+**Available Commands:**
+- `help` - Show usage examples and capabilities
+- `image <path>` - Search using a product image
+- `quit` / `exit` / `q` - Exit the application
 
-### Interactive Chat Commands
-- `help` - Show help and examples
-- `image <path>` - Search using an image file
-- `quit` - Exit the application
-
-### Sample Conversations
-
-**General Conversation:**
-```
-You: Hello!
-Rufus: Hi there! I'm Rufus, your AI shopping assistant. I can help you find products through text descriptions, analyze product images, and answer questions about our catalog. What are you looking for today?
+### **🌐 Web Interface (Gradio)**
+```bash
+# Launch web UI
+python gradio_app.py
+# Open browser to: http://localhost:7860
 ```
 
-**Product Search:**
-```
-You: Find running shoes
-Rufus: I found some great running shoes for you! Here are my top recommendations:
+**Features:**
+- Interactive chat interface
+- Image upload for visual search
+- Session-based conversation memory
+- Example prompts for quick start
 
-1. Nike Air Max Running Shoes by Nike - $129.99
-   Premium running shoes with Air Max cushioning technology for maximum comfort and performance.
+### **🔌 REST API**
+```bash
+# Start API server
+python api.py
+# API docs: http://localhost:8000/docs
+```
+
+**Key Endpoints:**
+- `POST /chat` - General conversation and intelligent routing
+- `POST /search` - Text-based product search
+- `POST /search/image` - Image-based product discovery
+- `GET /products` - Browse complete catalog
+- `GET /health` - System health check
+
+### **API Usage Examples**
+
+#### **General Chat**
+```python
+import requests
+
+response = requests.post("http://localhost:8000/chat", json={
+    "message": "What can you do?",
+    "session_id": "user123"
+})
+print(response.json()["message"])
+```
+
+#### **Product Search**
+```python
+response = requests.post("http://localhost:8000/search", json={
+    "query": "Nike running shoes under $200",
+    "max_results": 5,
+    "session_id": "user123"
+})
+
+result = response.json()
+print(f"Found {len(result['search_results'])} products")
+for product in result['search_results']:
+    print(f"- {product['name']} - ${product['price']}")
+```
+
+#### **Image Search**
+```python
+with open("product_image.jpg", "rb") as f:
+    response = requests.post(
+        "http://localhost:8000/search/image",
+        files={"file": f},
+        data={"session_id": "user123"}
+    )
+print(response.json()["message"])
+```
+
+## 📊 Sample Conversations
+
+### **General Conversation**
+```
+👤 User: Hello! What's your name?
+🤖 Rufus: Hi there! I'm Rufus, your AI shopping assistant. I can help you find products through text descriptions, analyze product images, and answer questions about our catalog. What are you looking for today?
+
+👤 User: What can you do?
+🤖 Rufus: I can help you with:
+• Product recommendations based on your needs
+• Text-based search across our catalog
+• Image analysis to find similar products
+• Detailed product information and comparisons
+
+Just tell me what you're looking for!
+```
+
+### **Advanced Product Search**
+```
+👤 User: Find running shoes under $150
+🤖 Rufus: I found some excellent running shoes within your budget! Here are my top recommendations:
+
+1. **Nike Air Max Running Shoes** by Nike - $129.99
+   Premium running shoes with Air Max cushioning technology
    Perfect for: running, jogging, gym, casual wear
-   Available colors: black, white, blue
+   Why recommended: Perfect category match, Within your budget of $150, High availability
 
-These shoes feature excellent air cushioning and are perfect for your running needs. Would you like more details about any specific pair?
+2. **Brooks Ghost 15 Running Shoes** by Brooks - $139.99
+   Neutral running shoes with smooth ride and soft cushioning
+   Perfect for: running, daily training, jogging, fitness
+   Why recommended: Perfect for running, Within your budget of $150, Highly popular choice
+
+🔍 Currently discussing: Nike Air Max Running Shoes by Nike - $129.99
+
+👤 User: What colors does it come in?
+🤖 Rufus: The Nike Air Max Running Shoes are available in three great color options:
+• Black - Classic and versatile
+• White - Clean and sporty
+• Blue - Vibrant and energetic
+
+All colors feature the same premium Air Max cushioning technology. Would you like to know more about the features or sizing?
 ```
 
-**Image Search:**
+### **Context-Aware Follow-ups**
 ```
-You: image product_photo.jpg
-Rufus: I can see you've uploaded an image of black athletic sneakers. Based on the analysis, I found these similar products in our catalog:
+👤 User: Tell me about the Nike ones
+🤖 Rufus: The Nike Air Max Running Shoes are an excellent choice! Here are the key details:
 
-1. Nike Air Max Running Shoes - $129.99
-2. [Similar products...]
+**Price:** $129.99
+**Features:**
+• Air Max cushioning technology for superior comfort
+• Breathable mesh upper for ventilation
+• Durable outsole for long-lasting wear
 
-The Nike Air Max would be a great match for the style you showed me. Would you like to know more about the features?
+**Perfect for:** Running, jogging, gym workouts, and casual wear
+**Available sizes:** 7, 8, 9, 10, 11, 12
+
+These shoes are designed for maximum comfort and performance, making them ideal for both serious runners and casual fitness enthusiasts.
+
+👤 User: What's the return policy?
+🤖 Rufus: I don't have specific return policy information in my current product database, but I'd be happy to help you with other questions about the Nike Air Max shoes, such as sizing advice, feature comparisons, or finding similar products. Would you like me to help with any of those?
 ```
 
 ## 📁 Project Structure
 
 ```
-palona-assignment/
-├── agent/                          # Core agent components
-│   ├── nodes/                      # LangGraph nodes
-│   │   ├── conversation_handler.py # General conversation
-│   │   ├── text_search_handler.py  # Text-based search
-│   │   └── image_search_handler.py # Image-based search
-│   ├── tools/                      # Agent tools
-│   │   ├── intent_classifier.py    # Intent classification
-│   │   ├── product_search.py       # Product search logic
-│   │   └── image_analysis.py       # Image analysis tools
-│   ├── state.py                    # Agent state definition
-│   └── graph.py                    # Main LangGraph setup
-├── data/                           # Data storage
-│   ├── catalog.json                # Product catalog
+AI-Shopping-Assistant/
+├── agent/                          # Core agent implementation
+│   ├── nodes/                      # LangGraph processing nodes
+│   ├── tools/                      # Specialized agent tools
+│   ├── state.py                    # Agent state management
+│   └── graph.py                    # LangGraph orchestration
+├── data/                           # Data storage & assets
+│   ├── catalog.json                # Product database (35 products)
 │   └── images/                     # Product images (placeholder)
-├── utils/                          # Utilities
-│   └── catalog.py                  # Catalog operations
-├── rufus_commerce_agent.py         # Main application
+├── utils/                          # Utility functions
+│   └── catalog.py                  # Catalog operations & search
+├── gradio_app.py                   # Web UI interface
+├── rufus_commerce_agent.py         # CLI interface
+├── api.py                          # REST API with FastAPI
 ├── test_agent.py                   # Test suite
+├── test_api.py                     # API testing
 ├── requirements.txt                # Python dependencies
-└── README.md                       # This file
+├── .env                           # Environment variables
+└── README.md                      # This file
 ```
 
-## 🧪 Testing
+## 📦 Product Catalog
 
-The project includes comprehensive tests:
+### **Comprehensive Inventory**
+**35 products** across diverse categories with rich metadata:
 
-```bash
-python test_agent.py
+#### **Categories Available**
+- **👟 Footwear** (9 products): Running shoes, casual sneakers, boots
+- **👕 Clothing** (12 products): T-shirts, jeans, jackets, hoodies, activewear
+- **📱 Electronics** (6 products): Smartphones, headphones, fitness trackers
+- **👜 Accessories** (8 products): Water bottles, handbags, sunglasses
+
+#### **Rich Product Data**
+Each product includes:
+- **Basic Info**: Name, brand, price, description
+- **Categorization**: Category, subcategory, target gender
+- **Attributes**: Colors, sizes, features, materials
+- **Search Metadata**: Use cases, tags, keywords
+- **Business Data**: Stock levels, popularity scores (simulated)
+
+#### **Example Product Structure**
+```json
+{
+  "id": "prod_001",
+  "name": "Nike Air Max Running Shoes",
+  "brand": "Nike",
+  "price": 129.99,
+  "category": "footwear",
+  "subcategory": "running_shoes",
+  "target_gender": "unisex",
+  "colors": ["black", "white", "blue"],
+  "sizes": ["7", "8", "9", "10", "11", "12"],
+  "use_cases": ["running", "jogging", "gym", "casual_wear"],
+  "features": ["air_cushioning", "breathable_mesh", "durable_outsole"],
+  "search_reasons": ["Perfect category match", "High availability"]
+}
 ```
 
-Tests cover:
-- ✅ Catalog operations and data loading
-- ✅ Intent classification accuracy  
-- ✅ Conversation handling
-- ✅ Text-based product search
-- ✅ Image search error handling
-- ✅ End-to-end agent workflow
+## 📈 Future Enhancements
 
-## 🔧 Configuration
-
-### Environment Variables
-- `OPENAI_API_KEY`: Your OpenAI API key (required)
-
-### Customization Options
-- **Product Catalog**: Edit `data/catalog.json` to add/modify products
-- **Search Logic**: Modify ranking algorithms in `agent/tools/product_search.py`
-- **Conversation Style**: Adjust prompts in handler nodes
-- **Image Analysis**: Configure vision model parameters in `agent/tools/image_analysis.py`
-
-## 🚀 Deployment Considerations
-
-### For Production Use:
-1. **Database**: Replace JSON catalog with proper database (PostgreSQL, MongoDB)
-2. **Vector Search**: Add vector embeddings for semantic search
-3. **Image Storage**: Implement cloud storage (S3, CloudFlare) for product images
-4. **Caching**: Add Redis caching for frequent queries
-5. **API**: Wrap in FastAPI for web/mobile integration
-6. **Monitoring**: Add logging and performance monitoring
-
-### Scalability Features:
-- Modular architecture supports easy feature additions
-- LangGraph enables complex workflow extensions
-- Pluggable search backends
-- Stateless design for horizontal scaling
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass
-5. Submit a pull request
-
-## 📄 License
-
-This project is for educational purposes as part of the Palona assignment.
-
-## 🎯 Future Enhancements
-
-- [ ] Vector-based semantic search with embeddings
-- [ ] User preference learning and personalization  
-- [ ] Multi-language support
-- [ ] Voice interface integration
-- [ ] Real-time inventory management
-- [ ] Price comparison and alerts
-- [ ] Social shopping features
-- [ ] Advanced analytics and insights
+- [ ] **Vector Embeddings**: Semantic search with sentence transformers
+- [ ] **Personalization**: Learning user preferences and shopping history
+- [ ] **Faceted Search**: Advanced filtering by multiple attributes
+- [ ] **Auto-complete**: Intelligent query suggestions
+- [ ] **Product Images**: Showing images for products in search results
 
 ---
 
-**Ready to start shopping with AI?** Run `python rufus_commerce_agent.py` and experience the future of e-commerce assistance! 🛍️
+*Built using LangGraph, OpenAI GPT-4o, and FastAPI*
