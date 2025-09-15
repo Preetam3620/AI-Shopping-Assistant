@@ -1,0 +1,657 @@
+{
+  "products": [
+    {
+      "id": "prod_001",
+      "name": "Nike Air Max Running Shoes",
+      "category": "footwear",
+      "subcategory": "running_shoes",
+      "brand": "Nike",
+      "price": 129.99,
+      "description": "Premium running shoes with Air Max cushioning technology for maximum comfort and performance.",
+      "features": ["air_cushioning", "breathable_mesh", "durable_outsole"],
+      "colors": ["black", "white", "blue"],
+      "sizes": ["7", "8", "9", "10", "11", "12"],
+      "use_cases": ["running", "jogging", "gym", "casual_wear"],
+      "images": {
+        "main": "data/images/prod_001_main.jpg",
+        "thumbnail": "data/images/prod_001_thumb.jpg"
+      },
+      "tags": ["athletic", "comfortable", "performance", "nike", "air_max"]
+    },
+    {
+      "id": "prod_002", 
+      "name": "Adidas Performance T-Shirt",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "Adidas",
+      "price": 29.99,
+      "description": "Moisture-wicking performance t-shirt perfect for sports and workouts.",
+      "features": ["moisture_wicking", "quick_dry", "lightweight"],
+      "colors": ["black", "white", "gray", "navy"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["sports", "gym", "running", "training"],
+      "images": {
+        "main": "data/images/prod_002_main.jpg",
+        "thumbnail": "data/images/prod_002_thumb.jpg"
+      },
+      "tags": ["athletic", "performance", "adidas", "moisture_wicking", "sports"]
+    },
+    {
+      "id": "prod_003",
+      "name": "Apple iPhone 15 Pro",
+      "category": "electronics",
+      "subcategory": "smartphones",
+      "brand": "Apple",
+      "price": 999.99,
+      "description": "Latest iPhone with titanium design, A17 Pro chip, and advanced camera system.",
+      "features": ["titanium_design", "a17_pro_chip", "pro_camera_system", "usb_c"],
+      "colors": ["natural_titanium", "blue_titanium", "white_titanium", "black_titanium"],
+      "storage": ["128GB", "256GB", "512GB", "1TB"],
+      "use_cases": ["photography", "gaming", "productivity", "communication"],
+      "images": {
+        "main": "data/images/prod_003_main.jpg",
+        "thumbnail": "data/images/prod_003_thumb.jpg"
+      },
+      "tags": ["smartphone", "apple", "premium", "camera", "titanium"]
+    },
+    {
+      "id": "prod_004",
+      "name": "Levi's 501 Original Jeans",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "Levi's",
+      "price": 69.99,
+      "description": "Classic straight-leg jeans with authentic fit and timeless style.",
+      "features": ["100_percent_cotton", "straight_leg", "button_fly"],
+      "colors": ["indigo", "black", "light_wash", "dark_wash"],
+      "sizes": ["28", "30", "32", "34", "36", "38"],
+      "use_cases": ["casual_wear", "everyday", "fashion"],
+      "images": {
+        "main": "data/images/prod_004_main.jpg",
+        "thumbnail": "data/images/prod_004_thumb.jpg"
+      },
+      "tags": ["jeans", "levis", "classic", "denim", "casual"]
+    },
+    {
+      "id": "prod_005",
+      "name": "Sony WH-1000XM5 Headphones",
+      "category": "electronics",
+      "subcategory": "headphones",
+      "brand": "Sony",
+      "price": 199.99,
+      "description": "Industry-leading noise canceling wireless headphones with 30-hour battery life.",
+      "features": ["noise_canceling", "30_hour_battery", "touch_controls", "bluetooth"],
+      "colors": ["black", "silver"],
+      "use_cases": ["music", "travel", "work", "calls"],
+      "images": {
+        "main": "data/images/prod_005_main.jpg",
+        "thumbnail": "data/images/prod_005_thumb.jpg"
+      },
+      "tags": ["headphones", "sony", "noise_canceling", "wireless", "premium"]
+    },
+    {
+      "id": "prod_006",
+      "name": "North Face Fleece Jacket",
+      "category": "clothing",
+      "subcategory": "jackets",
+      "brand": "The North Face",
+      "price": 89.99,
+      "description": "Warm and comfortable fleece jacket perfect for outdoor activities.",
+      "features": ["fleece_material", "full_zip", "side_pockets", "lightweight"],
+      "colors": ["black", "gray", "navy", "red"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["hiking", "camping", "casual_wear", "layering"],
+      "images": {
+        "main": "data/images/prod_006_main.jpg",
+        "thumbnail": "data/images/prod_006_thumb.jpg"
+      },
+      "tags": ["jacket", "fleece", "north_face", "outdoor", "warm"]
+    },
+    {
+      "id": "prod_007",
+      "name": "Yeti Rambler Water Bottle",
+      "category": "accessories",
+      "subcategory": "water_bottles",
+      "brand": "Yeti",
+      "price": 34.99,
+      "description": "Insulated stainless steel water bottle that keeps drinks cold for 24+ hours.",
+      "features": ["double_wall_insulation", "stainless_steel", "leak_proof", "dishwasher_safe"],
+      "colors": ["navy", "black", "white", "seafoam"],
+      "sizes": ["18oz", "26oz", "36oz"],
+      "use_cases": ["hydration", "sports", "outdoor", "travel"],
+      "images": {
+        "main": "data/images/prod_007_main.jpg",
+        "thumbnail": "data/images/prod_007_thumb.jpg"
+      },
+      "tags": ["water_bottle", "yeti", "insulated", "stainless_steel", "hydration"]
+    },
+    {
+      "id": "prod_008",
+      "name": "Under Armour Sports Bra",
+      "category": "clothing",
+      "subcategory": "activewear",
+      "brand": "Under Armour",
+      "price": 39.99,
+      "description": "High-support sports bra with moisture-wicking fabric for intense workouts.",
+      "features": ["high_support", "moisture_wicking", "removable_pads", "compression_fit"],
+      "colors": ["black", "white", "purple", "pink"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "use_cases": ["gym", "running", "yoga", "training"],
+      "images": {
+        "main": "data/images/prod_008_main.jpg",
+        "thumbnail": "data/images/prod_008_thumb.jpg"
+      },
+      "tags": ["sports_bra", "under_armour", "activewear", "support", "workout"]
+    },
+    {
+      "id": "prod_009",
+      "name": "Nike Air Force 1 Women's Sneakers",
+      "category": "footwear",
+      "subcategory": "casual_shoes",
+      "brand": "Nike",
+      "price": 119.99,
+      "description": "Classic women's sneakers with iconic design and all-day comfort.",
+      "features": ["leather_upper", "air_sole_unit", "rubber_outsole", "classic_design"],
+      "colors": ["white", "black", "pink", "purple"],
+      "sizes": ["5", "6", "7", "8", "9", "10", "11"],
+      "use_cases": ["casual_wear", "fashion", "everyday", "street_style"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_009_main.jpg",
+        "thumbnail": "data/images/prod_009_thumb.jpg"
+      },
+      "tags": ["sneakers", "nike", "women", "casual", "fashion", "air_force_1"]
+    },
+    {
+      "id": "prod_010",
+      "name": "Adidas Ultraboost Men's Running Shoes",
+      "category": "footwear",
+      "subcategory": "running_shoes",
+      "brand": "Adidas",
+      "price": 189.99,
+      "description": "High-performance men's running shoes with Boost cushioning technology.",
+      "features": ["boost_midsole", "primeknit_upper", "continental_rubber", "energy_return"],
+      "colors": ["black", "white", "blue", "gray"],
+      "sizes": ["7", "8", "9", "10", "11", "12", "13"],
+      "use_cases": ["running", "marathon", "jogging", "training"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_010_main.jpg",
+        "thumbnail": "data/images/prod_010_thumb.jpg"
+      },
+      "tags": ["running_shoes", "adidas", "men", "boost", "performance", "ultraboost"]
+    },
+    {
+      "id": "prod_011",
+      "name": "Lululemon Align Women's Yoga Pants",
+      "category": "clothing",
+      "subcategory": "activewear",
+      "brand": "Lululemon",
+      "price": 128.99,
+      "description": "Buttery-soft women's yoga pants with four-way stretch for ultimate comfort.",
+      "features": ["nulu_fabric", "four_way_stretch", "high_waisted", "seamless_construction"],
+      "colors": ["black", "navy", "gray", "burgundy", "olive"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "use_cases": ["yoga", "pilates", "lounging", "casual_wear"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_011_main.jpg",
+        "thumbnail": "data/images/prod_011_thumb.jpg"
+      },
+      "tags": ["yoga_pants", "lululemon", "women", "activewear", "comfortable", "align"]
+    },
+    {
+      "id": "prod_012",
+      "name": "Patagonia Men's Down Jacket",
+      "category": "clothing",
+      "subcategory": "jackets",
+      "brand": "Patagonia",
+      "price": 249.99,
+      "description": "Lightweight men's down jacket with 800-fill goose down for superior warmth.",
+      "features": ["800_fill_down", "lightweight", "packable", "water_resistant"],
+      "colors": ["black", "navy", "forest_green", "red"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["hiking", "skiing", "winter", "outdoor", "travel"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_012_main.jpg",
+        "thumbnail": "data/images/prod_012_thumb.jpg"
+      },
+      "tags": ["down_jacket", "patagonia", "men", "outdoor", "warm", "packable"]
+    },
+    {
+      "id": "prod_013",
+      "name": "Champion Women's Hoodie",
+      "category": "clothing",
+      "subcategory": "hoodies",
+      "brand": "Champion",
+      "price": 54.99,
+      "description": "Comfortable women's hoodie with soft fleece lining and classic fit.",
+      "features": ["fleece_lined", "kangaroo_pocket", "drawstring_hood", "ribbed_cuffs"],
+      "colors": ["gray", "black", "pink", "purple", "white"],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "use_cases": ["casual_wear", "lounging", "gym", "everyday"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_013_main.jpg",
+        "thumbnail": "data/images/prod_013_thumb.jpg"
+      },
+      "tags": ["hoodie", "champion", "women", "casual", "comfortable", "fleece"]
+    },
+    {
+      "id": "prod_014",
+      "name": "Ray-Ban Aviator Sunglasses",
+      "category": "accessories",
+      "subcategory": "sunglasses",
+      "brand": "Ray-Ban",
+      "price": 164.99,
+      "description": "Classic aviator sunglasses with UV protection and timeless style.",
+      "features": ["uv_protection", "metal_frame", "gradient_lenses", "adjustable_nose_pads"],
+      "colors": ["gold_frame_brown_lens", "silver_frame_green_lens", "black_frame_gray_lens"],
+      "use_cases": ["fashion", "driving", "outdoor", "sun_protection"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_014_main.jpg",
+        "thumbnail": "data/images/prod_014_thumb.jpg"
+      },
+      "tags": ["sunglasses", "ray_ban", "aviator", "classic", "uv_protection", "fashion"]
+    },
+    {
+      "id": "prod_015",
+      "name": "Polo Ralph Lauren Men's Polo Shirt",
+      "category": "clothing",
+      "subcategory": "polo_shirts",
+      "brand": "Polo Ralph Lauren",
+      "price": 89.99,
+      "description": "Classic men's polo shirt with signature pony logo and premium cotton construction.",
+      "features": ["100_percent_cotton", "embroidered_logo", "ribbed_collar", "classic_fit"],
+      "colors": ["navy", "white", "red", "green", "blue"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["business_casual", "golf", "casual_wear", "everyday"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_015_main.jpg",
+        "thumbnail": "data/images/prod_015_thumb.jpg"
+      },
+      "tags": ["polo_shirt", "ralph_lauren", "men", "classic", "cotton", "business_casual"]
+    },
+    {
+      "id": "prod_016",
+      "name": "Michael Kors Women's Handbag",
+      "category": "accessories",
+      "subcategory": "handbags",
+      "brand": "Michael Kors",
+      "price": 198.99,
+      "description": "Elegant women's leather handbag with multiple compartments and adjustable strap.",
+      "features": ["genuine_leather", "multiple_compartments", "adjustable_strap", "magnetic_closure"],
+      "colors": ["black", "brown", "tan", "navy", "red"],
+      "use_cases": ["work", "shopping", "travel", "fashion", "everyday"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_016_main.jpg",
+        "thumbnail": "data/images/prod_016_thumb.jpg"
+      },
+      "tags": ["handbag", "michael_kors", "women", "leather", "fashion", "accessories"]
+    },
+    {
+      "id": "prod_017",
+      "name": "Converse Chuck Taylor All Star Unisex",
+      "category": "footwear",
+      "subcategory": "casual_shoes",
+      "brand": "Converse",
+      "price": 64.99,
+      "description": "Iconic unisex sneakers with canvas upper and classic high-top design.",
+      "features": ["canvas_upper", "rubber_toe_cap", "high_top", "lace_up"],
+      "colors": ["black", "white", "red", "navy", "pink"],
+      "sizes": ["5", "6", "7", "8", "9", "10", "11", "12"],
+      "use_cases": ["casual_wear", "fashion", "street_style", "everyday"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_017_main.jpg",
+        "thumbnail": "data/images/prod_017_thumb.jpg"
+      },
+      "tags": ["sneakers", "converse", "unisex", "chuck_taylor", "canvas", "classic"]
+    },
+    {
+      "id": "prod_018",
+      "name": "Fitbit Charge 5 Fitness Tracker",
+      "category": "electronics",
+      "subcategory": "wearables",
+      "brand": "Fitbit",
+      "price": 179.99,
+      "description": "Advanced fitness tracker with built-in GPS, heart rate monitoring, and health insights.",
+      "features": ["built_in_gps", "heart_rate_monitor", "sleep_tracking", "6_day_battery"],
+      "colors": ["black", "silver", "gold", "blue"],
+      "use_cases": ["fitness", "health_monitoring", "running", "sleep_tracking"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_018_main.jpg",
+        "thumbnail": "data/images/prod_018_thumb.jpg"
+      },
+      "tags": ["fitness_tracker", "fitbit", "health", "gps", "heart_rate", "wearable"]
+    },
+    {
+      "id": "prod_019",
+      "name": "Victoria's Secret Women's Pajama Set",
+      "category": "clothing",
+      "subcategory": "sleepwear",
+      "brand": "Victoria's Secret",
+      "price": 74.99,
+      "description": "Comfortable women's pajama set with soft modal fabric and relaxed fit.",
+      "features": ["modal_fabric", "button_up_top", "elastic_waist", "relaxed_fit"],
+      "colors": ["pink", "gray", "navy", "lavender", "black"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "use_cases": ["sleeping", "lounging", "comfort", "home"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_019_main.jpg",
+        "thumbnail": "data/images/prod_019_thumb.jpg"
+      },
+      "tags": ["pajamas", "victorias_secret", "women", "sleepwear", "comfortable", "modal"]
+    },
+    {
+      "id": "prod_020",
+      "name": "Hanes Men's Underwear Pack",
+      "category": "clothing",
+      "subcategory": "underwear",
+      "brand": "Hanes",
+      "price": 24.99,
+      "description": "6-pack of men's boxer briefs with tagless comfort and moisture-wicking fabric.",
+      "features": ["tagless", "moisture_wicking", "comfort_flex_waistband", "6_pack"],
+      "colors": ["assorted", "black", "white", "gray"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["everyday", "comfort", "underwear", "basics"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_020_main.jpg",
+        "thumbnail": "data/images/prod_020_thumb.jpg"
+      },
+      "tags": ["underwear", "hanes", "men", "boxer_briefs", "comfortable", "basics"]
+    },
+    {
+      "id": "prod_021",
+      "name": "Brooks Ghost 15 Running Shoes",
+      "category": "footwear",
+      "subcategory": "running_shoes",
+      "brand": "Brooks",
+      "price": 139.99,
+      "description": "Neutral running shoes with smooth ride and soft cushioning for daily training.",
+      "features": ["dna_loft_cushioning", "segmented_crash_pad", "engineered_mesh"],
+      "colors": ["black", "blue", "gray", "white"],
+      "sizes": ["6", "7", "8", "9", "10", "11", "12"],
+      "use_cases": ["running", "daily_training", "jogging", "fitness"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_021_main.jpg",
+        "thumbnail": "data/images/prod_021_thumb.jpg"
+      },
+      "tags": ["running_shoes", "brooks", "cushioning", "neutral", "daily_training"]
+    },
+    {
+      "id": "prod_022",
+      "name": "Vans Old Skool Sneakers",
+      "category": "footwear",
+      "subcategory": "casual_shoes",
+      "brand": "Vans",
+      "price": 74.99,
+      "description": "Classic skateboarding shoes with signature side stripe and durable construction.",
+      "features": ["canvas_suede_upper", "waffle_outsole", "signature_side_stripe", "padded_collar"],
+      "colors": ["black_white", "navy", "red", "checkered"],
+      "sizes": ["5", "6", "7", "8", "9", "10", "11", "12"],
+      "use_cases": ["skateboarding", "casual_wear", "street_style", "everyday"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_022_main.jpg",
+        "thumbnail": "data/images/prod_022_thumb.jpg"
+      },
+      "tags": ["sneakers", "vans", "skateboarding", "casual", "street_style", "old_skool"]
+    },
+    {
+      "id": "prod_023",
+      "name": "New Balance 990v5 Sneakers",
+      "category": "footwear",
+      "subcategory": "casual_shoes",
+      "brand": "New Balance",
+      "price": 199.99,
+      "description": "Premium lifestyle sneakers with Made in USA craftsmanship and heritage design.",
+      "features": ["made_in_usa", "encap_midsole", "pigskin_mesh_upper", "blown_rubber_outsole"],
+      "colors": ["gray", "navy", "black", "burgundy"],
+      "sizes": ["7", "8", "9", "10", "11", "12", "13"],
+      "use_cases": ["casual_wear", "fashion", "walking", "everyday"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_023_main.jpg",
+        "thumbnail": "data/images/prod_023_thumb.jpg"
+      },
+      "tags": ["sneakers", "new_balance", "made_in_usa", "premium", "heritage", "990v5"]
+    },
+    {
+      "id": "prod_024",
+      "name": "Dr. Martens 1460 Boots",
+      "category": "footwear",
+      "subcategory": "boots",
+      "brand": "Dr. Martens",
+      "price": 169.99,
+      "description": "Iconic leather boots with air-cushioned sole and durable construction.",
+      "features": ["leather_upper", "air_cushioned_sole", "goodyear_welt", "8_eye_lacing"],
+      "colors": ["black", "cherry_red", "brown", "white"],
+      "sizes": ["6", "7", "8", "9", "10", "11", "12"],
+      "use_cases": ["fashion", "everyday", "work", "durability"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_024_main.jpg",
+        "thumbnail": "data/images/prod_024_thumb.jpg"
+      },
+      "tags": ["boots", "dr_martens", "leather", "durable", "iconic", "1460"]
+    },
+    {
+      "id": "prod_025",
+      "name": "Allbirds Tree Runners",
+      "category": "footwear",
+      "subcategory": "casual_shoes",
+      "brand": "Allbirds",
+      "price": 108.99,
+      "description": "Sustainable sneakers made from eucalyptus tree fiber with natural comfort.",
+      "features": ["eucalyptus_fiber", "merino_wool_insole", "sugarcane_sole", "machine_washable"],
+      "colors": ["natural_white", "storm", "blizzard", "tree_green"],
+      "sizes": ["5", "6", "7", "8", "9", "10", "11", "12"],
+      "use_cases": ["casual_wear", "travel", "everyday", "sustainable_fashion"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_025_main.jpg",
+        "thumbnail": "data/images/prod_025_thumb.jpg"
+      },
+      "tags": ["sneakers", "allbirds", "sustainable", "eco_friendly", "comfortable", "tree_runners"]
+    },
+    {
+      "id": "prod_026",
+      "name": "Nike Dri-FIT Men's T-Shirt",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "Nike",
+      "price": 34.99,
+      "description": "Performance men's t-shirt with Dri-FIT technology for moisture management.",
+      "features": ["dri_fit_technology", "crew_neck", "athletic_fit", "lightweight"],
+      "colors": ["black", "white", "navy", "gray", "red"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["sports", "gym", "running", "training", "casual"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_026_main.jpg",
+        "thumbnail": "data/images/prod_026_thumb.jpg"
+      },
+      "tags": ["t_shirt", "nike", "men", "dri_fit", "performance", "athletic"]
+    },
+    {
+      "id": "prod_027",
+      "name": "H&M Basic Women's T-Shirt",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "H&M",
+      "price": 12.99,
+      "description": "Soft cotton women's t-shirt with relaxed fit and versatile styling.",
+      "features": ["100_percent_cotton", "relaxed_fit", "crew_neck", "short_sleeves"],
+      "colors": ["white", "black", "gray", "pink", "blue", "green"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "use_cases": ["casual_wear", "layering", "everyday", "basics"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_027_main.jpg",
+        "thumbnail": "data/images/prod_027_thumb.jpg"
+      },
+      "tags": ["t_shirt", "h&m", "women", "cotton", "basic", "casual"]
+    },
+    {
+      "id": "prod_028",
+      "name": "Uniqlo Heattech Crew Neck T-Shirt",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "Uniqlo",
+      "price": 19.99,
+      "description": "Innovative base layer t-shirt with heat-generating fiber technology.",
+      "features": ["heattech_fiber", "moisture_wicking", "odor_control", "stretch"],
+      "colors": ["white", "black", "gray", "navy"],
+      "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+      "use_cases": ["layering", "winter", "base_layer", "everyday"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_028_main.jpg",
+        "thumbnail": "data/images/prod_028_thumb.jpg"
+      },
+      "tags": ["t_shirt", "uniqlo", "heattech", "base_layer", "thermal", "innovative"]
+    },
+    {
+      "id": "prod_029",
+      "name": "Hanes ComfortSoft T-Shirt Pack",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "Hanes",
+      "price": 19.99,
+      "description": "6-pack of men's cotton t-shirts with tagless comfort and preshrunk fabric.",
+      "features": ["6_pack", "tagless", "preshrunk", "comfortsoft_cotton"],
+      "colors": ["white", "black", "gray", "assorted"],
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "use_cases": ["everyday", "undershirt", "basics", "value_pack"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_029_main.jpg",
+        "thumbnail": "data/images/prod_029_thumb.jpg"
+      },
+      "tags": ["t_shirt", "hanes", "men", "6_pack", "basics", "cotton"]
+    },
+    {
+      "id": "prod_030",
+      "name": "Patagonia Organic Cotton T-Shirt",
+      "category": "clothing",
+      "subcategory": "t_shirts",
+      "brand": "Patagonia",
+      "price": 39.99,
+      "description": "Sustainable women's t-shirt made from 100% organic cotton with environmental graphics.",
+      "features": ["100_percent_organic_cotton", "fair_trade_certified", "relaxed_fit", "screen_print"],
+      "colors": ["white", "sage", "coral", "navy", "black"],
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "use_cases": ["casual_wear", "outdoor", "sustainable_fashion", "everyday"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_030_main.jpg",
+        "thumbnail": "data/images/prod_030_thumb.jpg"
+      },
+      "tags": ["t_shirt", "patagonia", "women", "organic_cotton", "sustainable", "fair_trade"]
+    },
+    {
+      "id": "prod_031",
+      "name": "Wrangler Retro Slim Jeans",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "Wrangler",
+      "price": 79.99,
+      "description": "Men's slim-fit jeans with vintage-inspired design and modern comfort.",
+      "features": ["slim_fit", "bootcut", "99_percent_cotton", "vintage_wash"],
+      "colors": ["dark_wash", "medium_wash", "light_wash", "black"],
+      "sizes": ["28", "30", "32", "34", "36", "38", "40"],
+      "use_cases": ["casual_wear", "western", "everyday", "fashion"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_031_main.jpg",
+        "thumbnail": "data/images/prod_031_thumb.jpg"
+      },
+      "tags": ["jeans", "wrangler", "men", "slim_fit", "retro", "western"]
+    },
+    {
+      "id": "prod_032",
+      "name": "AG Adriano Goldschmied Women's Jeans",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "AG",
+      "price": 198.99,
+      "description": "Premium women's skinny jeans with high-quality denim and flattering fit.",
+      "features": ["premium_denim", "skinny_fit", "high_waisted", "stretch_comfort"],
+      "colors": ["dark_blue", "black", "light_blue", "white"],
+      "sizes": ["24", "25", "26", "27", "28", "29", "30", "31"],
+      "use_cases": ["fashion", "dressy_casual", "everyday", "premium"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_032_main.jpg",
+        "thumbnail": "data/images/prod_032_thumb.jpg"
+      },
+      "tags": ["jeans", "ag", "women", "premium", "skinny_fit", "designer"]
+    },
+    {
+      "id": "prod_033",
+      "name": "Gap Vintage Khakis",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "Gap",
+      "price": 59.99,
+      "description": "Classic men's chino pants with vintage wash and relaxed straight fit.",
+      "features": ["chino_fabric", "straight_fit", "vintage_wash", "5_pocket"],
+      "colors": ["khaki", "navy", "olive", "black", "gray"],
+      "sizes": ["30", "32", "34", "36", "38", "40"],
+      "use_cases": ["business_casual", "casual_wear", "everyday", "versatile"],
+      "target_gender": "men",
+      "images": {
+        "main": "data/images/prod_033_main.jpg",
+        "thumbnail": "data/images/prod_033_thumb.jpg"
+      },
+      "tags": ["chinos", "gap", "men", "business_casual", "khakis", "straight_fit"]
+    },
+    {
+      "id": "prod_034",
+      "name": "7 For All Mankind Women's Jeans",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "7 For All Mankind",
+      "price": 189.99,
+      "description": "Luxury women's bootcut jeans with signature stitching and premium fit.",
+      "features": ["luxury_denim", "bootcut", "signature_stitching", "mid_rise"],
+      "colors": ["dark_wash", "medium_wash", "black", "distressed"],
+      "sizes": ["24", "25", "26", "27", "28", "29", "30", "31", "32"],
+      "use_cases": ["fashion", "luxury", "dressy", "special_occasions"],
+      "target_gender": "women",
+      "images": {
+        "main": "data/images/prod_034_main.jpg",
+        "thumbnail": "data/images/prod_034_thumb.jpg"
+      },
+      "tags": ["jeans", "7_for_all_mankind", "women", "luxury", "bootcut", "designer"]
+    },
+    {
+      "id": "prod_035",
+      "name": "American Eagle Stretch Jeans",
+      "category": "clothing",
+      "subcategory": "jeans",
+      "brand": "American Eagle",
+      "price": 49.99,
+      "description": "Comfortable unisex jeans with 360 stretch technology for all-day comfort.",
+      "features": ["360_stretch", "mid_rise", "slim_straight", "comfort_technology"],
+      "colors": ["indigo", "black", "light_wash", "gray"],
+      "sizes": ["26", "28", "30", "32", "34", "36", "38"],
+      "use_cases": ["casual_wear", "everyday", "comfort", "youth"],
+      "target_gender": "unisex",
+      "images": {
+        "main": "data/images/prod_035_main.jpg",
+        "thumbnail": "data/images/prod_035_thumb.jpg"
+      },
+      "tags": ["jeans", "american_eagle", "stretch", "comfort", "casual", "youth"]
+    }
+  ]
+}
