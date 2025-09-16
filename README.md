@@ -1,6 +1,14 @@
 # Rufus Commerce Agent 🛒
 
-A sophisticated AI-powered commerce agent built with LangGraph that provides conversational product recommendations, text-based search, and image-based product discovery. 
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/Preetam-3620/rufus-space)
+[![GitHub](https://img.shields.io/badge/📦%20Source%20Code-GitHub-blue)](https://github.com/Preetam3620/AI-Shopping-Assistant)
+
+A sophisticated AI-powered commerce agent built with LangGraph that provides conversational product recommendations, text-based search, and image-based product discovery.
+
+## 🚀 Try It Live
+**[🌐 Live Demo ](https://huggingface.co/spaces/Preetam-3620/rufus-space)**
+
+Experience Rufus in action! Upload product images, ask for recommendations, and explore the product catalog through natural conversation. 
 
 ## 🌟 Features
 
