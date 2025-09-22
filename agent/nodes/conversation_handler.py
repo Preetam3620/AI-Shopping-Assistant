@@ -36,10 +36,9 @@ class ConversationHandler:
         
         When users ask what you can do, mention you can help find products through text descriptions or image uploads."""
         
-        messages = [
-            SystemMessage(content=system_prompt),
-            HumanMessage(content=latest_message)
-        ]
+        # Use full conversation history for context
+        messages = [SystemMessage(content=system_prompt)]
+        messages.extend(state["messages"])  # Add full conversation history
         
         try:
             response = self.llm.invoke(messages)

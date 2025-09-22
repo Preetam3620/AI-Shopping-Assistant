@@ -54,7 +54,9 @@ class RufusChat:
         print("\n3. Image-Based Product Search:")
         print("   • 'image path/to/product.jpg' - Search using image")
         print("   • Upload any product image to find similar items")
-        print("\n4. Sample Product Categories:")
+        print("\n4. Workflow Visualization:")
+        print("   • 'workflow' - Generate and view the LangGraph workflow diagram")
+        print("\n5. Sample Product Categories:")
         print("   • Footwear: Running shoes, casual shoes")
         print("   • Clothing: T-shirts, jeans, jackets, activewear")
         print("   • Electronics: Smartphones, headphones")
@@ -65,6 +67,11 @@ class RufusChat:
     def process_message(self, user_input: str):
         """Process user message and get response"""
         try:
+            # Check for workflow visualization command
+            if user_input.lower() == "workflow":
+                self.visualize_workflow()
+                return
+
             # Check for image command
             image_path = None
             if user_input.startswith("image "):
@@ -108,7 +115,65 @@ class RufusChat:
         except Exception as e:
             print(f"❌ Error: {e}")
             print("Please try again or type 'help' for assistance.\n")
-    
+
+    def visualize_workflow(self):
+        """Generate and display the LangGraph workflow visualization"""
+        print("\n🎨 Generating Rufus Commerce Agent workflow visualization...")
+
+        try:
+            # Generate mermaid diagram from the already compiled graph
+            graph_image = self.agent.graph.get_graph(xray=True).draw_mermaid_png()
+
+            # Save the image
+            output_path = "rufus_workflow_diagram.png"
+            with open(output_path, "wb") as f:
+                f.write(graph_image)
+
+            print(f"✅ Workflow diagram saved as: {output_path}")
+
+            # Try to display using PIL
+            try:
+                from PIL import Image
+                import io
+                img = Image.open(io.BytesIO(graph_image))
+                img.show()
+                print("🖼️ Diagram opened in default image viewer")
+            except ImportError:
+                print("💡 Install PIL to auto-display: pip install pillow")
+            except Exception as e:
+                print(f"💡 Image saved successfully. Open '{output_path}' to view the workflow diagram")
+
+            # Print ASCII workflow
+            self.print_ascii_workflow()
+
+        except Exception as e:
+            print(f"❌ Error generating workflow diagram: {e}")
+            print("💡 Falling back to ASCII representation...")
+            self.print_ascii_workflow()
+
+    def print_ascii_workflow(self):
+        """Print ASCII representation of the workflow"""
+        print("\n📋 LangGraph Workflow Structure:")
+        print("┌─────────────────────────────────────────────┐")
+        print("│          RUFUS COMMERCE AGENT WORKFLOW      │")
+        print("├─────────────────────────────────────────────┤")
+        print("│ START                                       │")
+        print("│   ↓                                         │")
+        print("│ Intent Classifier (GPT-4o)                 │")
+        print("│   ├── conversation → Conversation Handler   │")
+        print("│   ├── text_search → Text Search Handler     │")
+        print("│   ├── image_search → Image Search Handler   │")
+        print("│   └── product_info → Text Search Handler    │")
+        print("│                                             │")
+        print("│ All handlers → END                          │")
+        print("└─────────────────────────────────────────────┘")
+        print("\n🔍 Node Details:")
+        print("• Intent Classifier: Routes user input to appropriate handler")
+        print("• Conversation Handler: General chat and capability explanations")
+        print("• Text Search Handler: Product search with advanced scoring")
+        print("• Image Search Handler: Visual analysis and similarity matching")
+        print("• State Management: Tracks context across entire conversation\n")
+
     def run(self):
         """Run the interactive chat loop"""
         self.print_welcome()

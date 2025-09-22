@@ -31,6 +31,11 @@ class IntentClassifier:
         - "Find me a t-shirt" -> text_search
         - "Tell me more about this product" -> product_info
         - "What's the price of the iPhone?" -> text_search
+        - "How much does it cost?" -> product_info
+        - "What colors does it come in?" -> product_info
+        - "Tell me more about them" -> product_info
+        - "What's the price for them?" -> product_info
+        - "How much are they?" -> product_info
         
         Respond with ONLY the category name, nothing else."""
         
