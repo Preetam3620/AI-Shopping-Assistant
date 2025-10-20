@@ -24,10 +24,11 @@ Experience Rufus in action! Upload product images, ask for recommendations, and 
 • "How can you help me shop?"
 ```
 
-### 🔍 **Text-Based Search**
-- Natural language product search
-- Smart keyword matching and filtering
-- Relevant product recommendations
+### 🔍 **Text-Based Semantic Search Powered by Pinecone Vector Database**
+- **Semantic understanding** with AI embeddings
+- Natural language query processing
+- Typo-tolerant search ("addidas" → finds Adidas)
+- Smart product matching and ranking
 - Support for brand, category, and price queries
 
 **Examples:**
@@ -96,10 +97,12 @@ graph TD
 - **Dynamic Routing**: Routes to conversation, search, or image handlers
 - **Workflow Design**: Modular node-based processing
 
-#### **🔍 Product Search**
-- **Text Search**: Keyword matching with relevance scoring
+#### **🔍 Product Search Enhanced with Vector Database**
+- **Vector Search**: Pinecone-powered semantic similarity matching
+- **Embedding Generation**: OpenAI text-embedding-3-small (1536 dimensions)
 - **Image Analysis**: GPT-4o vision for product feature extraction
-- **Smart Filtering**: Category, brand, and price-based matching
+- **Smart Ranking**: Relevance scoring with diversification
+- **Metadata Filtering**: Category, brand, and price-based matching
 
 ## 🛠️ Technology Stack
 
@@ -118,8 +121,13 @@ graph TD
   - *Why chosen*: High performance, automatic OpenAPI docs, type validation
 
 ### **Data & Storage**
-- **JSON Catalog** - Product database with structured metadata
+- **[Pinecone](https://www.pinecone.io/)** - Serverless vector database for semantic search
+  - *Why chosen*: Cloud-native, no infrastructure management, HuggingFace compatible
+  - *What it does*: Stores product embeddings for semantic similarity search
+- **JSON Catalog** - Product database (source of truth)
   - *Why chosen*: Simple, version-controllable, easily extensible for prototyping
+- **OpenAI Embeddings** - text-embedding-3-small model (1536 dimensions)
+  - *Why chosen*: Cost-effective, high-quality semantic representations
 - **In-Memory State** - Session and context management
   - *Why chosen*: Low latency, suitable for demonstration purposes
 
@@ -127,7 +135,8 @@ graph TD
 
 ### **1. Prerequisites**
 - Python 3.8 or higher
-- OpenAI API key
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
+- Pinecone API key ([Sign up for free](https://www.pinecone.io/))
 - Git (for cloning)
 
 ### **2. Installation**
@@ -147,16 +156,62 @@ pip install -r requirements.txt
 ### **3. Environment Configuration**
 ```bash
 # Create environment file
-echo "OPENAI_API_KEY=your_actual_api_key_here" > .env
+echo "OPENAI_API_KEY=your_openai_api_key_here" > .env
+echo "PINECONE_API_KEY=your_pinecone_api_key_here" >> .env
 
 # Or copy from template
 cp .env.example .env
-# Edit .env with your API key
+# Edit .env with both API keys
 ```
 
-### **4. Verification**
+### **4. Pinecone Vector Database Setup**
+
+Before running the application, you need to index products into Pinecone:
+
 ```bash
-# Test the installation
+# Run the one-time indexing script
+python scripts/index_products_to_pinecone.py
+```
+
+**What this does:**
+- Creates a Pinecone index named "rufus-products"
+- Generates embeddings for all 35 products using OpenAI
+- Uploads products with metadata to Pinecone
+- Verifies indexing with a test query
+
+**Expected Output:**
+```
+============================================================
+  Rufus Product Indexer - Pinecone Vector Database
+============================================================
+✓ Loaded 35 products from data/catalog.json
+
+🚀 Starting product indexing to Pinecone...
+   Index: rufus-products
+   Total products: 35
+
+Generating embeddings: 100%|████████| 35/35 [00:15<00:00]
+
+✓ Successfully indexed 35 products to Pinecone!
+
+🔍 Verifying indexing...
+   Total vectors in index: 35
+
+✓ Test query successful!
+   Top result: Nike Air Max Running Shoes
+============================================================
+  ✓ Indexing completed successfully!
+============================================================
+```
+
+**Notes:**
+- This step only needs to be run **once** (or when you update `data/catalog.json`)
+- Indexing takes ~15-30 seconds depending on network speed
+- Pinecone free tier supports up to 100K vectors (current usage: 35)
+
+### **5. Verification**
+```bash
+# Test the agent
 python test_agent.py
 ```
 
@@ -311,8 +366,10 @@ AI-Shopping-Assistant/
 │   ├── state.py                    # Agent state management
 │   └── graph.py                    # LangGraph orchestration
 ├── data/                           # Data storage & assets
-│   ├── catalog.json                # Product database (35 products)
+│   ├── catalog.json                # Product database
 │   └── images/                     # Product images (placeholder)
+├── scripts/                        # Setup scripts
+│   └── index_products_to_pinecone.py  # One-time Pinecone indexing
 ├── utils/                          # Utility functions
 │   └── catalog.py                  # Catalog operations & search
 ├── gradio_app.py                   # Web UI interface
@@ -321,14 +378,14 @@ AI-Shopping-Assistant/
 ├── test_agent.py                   # Test suite
 ├── test_api.py                     # API testing
 ├── requirements.txt                # Python dependencies
-├── .env                           # Environment variables
-└── README.md                      # This file
+├── .env                            # Environment variables
+└── README.md                       # This file
 ```
 
 ## 📦 Product Catalog
 
 ### **Comprehensive Inventory**
-**35 products** across diverse categories with rich metadata:
+**35 products** across diverse categories with rich metadata, indexed in Pinecone for semantic search:
 
 #### **Categories Available**
 - **👟 Footwear** (9 products): Running shoes, casual sneakers, boots
@@ -342,7 +399,7 @@ Each product includes:
 - **Categorization**: Category, subcategory, target gender
 - **Attributes**: Colors, sizes, features, materials
 - **Search Metadata**: Use cases, tags, keywords
-- **Business Data**: Stock levels, popularity scores (simulated)
+- **Vector Embeddings**: 1536-dimensional semantic vectors stored in Pinecone
 
 #### **Example Product Structure**
 ```json
@@ -364,11 +421,10 @@ Each product includes:
 
 ## 📈 Future Enhancements
 
-- [ ] **Vector Embeddings**: Semantic search with sentence transformers
 - [ ] **Personalization**: Learning user preferences and shopping history
 - [ ] **Faceted Search**: Advanced filtering by multiple attributes
 - [ ] **Auto-complete**: Intelligent query suggestions
-- [ ] **Product Images**: Showing images for products in search results
+- [ ] **Product Images**: Visual display of products in search results
 
 ---
 

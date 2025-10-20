@@ -2,15 +2,15 @@ from typing import Dict, Any, List
 from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
 from langchain_openai import ChatOpenAI
 from agent.state import AgentState
-from agent.tools.advanced_product_search import AdvancedProductSearch
+from agent.tools.vector_product_search import VectorProductSearch
 
 
 class TextSearchHandler:
     """Handles text-based product search and recommendations"""
-    
+
     def __init__(self):
         self.llm = ChatOpenAI(model="gpt-4o", temperature=0.3)
-        self.search_tool = AdvancedProductSearch()
+        self.search_tool = VectorProductSearch()
     
     def handle_text_search(self, state: AgentState) -> Dict[str, Any]:
         """Handle text-based product search"""
