@@ -3,15 +3,15 @@ import os
 from typing import Dict, Any, List, Optional
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
-from utils.catalog import ProductCatalog
+from agent.tools.vector_product_search import VectorProductSearch
 
 
 class ImageAnalyzer:
     """Analyzes product images and performs visual search"""
-    
+
     def __init__(self):
         self.vision_llm = ChatOpenAI(model="gpt-4o")
-        self.catalog = ProductCatalog()
+        self.vector_search = VectorProductSearch()
     
     def analyze_image(self, image_path: str) -> Dict[str, Any]:
         """Analyze an uploaded image to extract product features"""
@@ -93,45 +93,56 @@ If multiple products are visible, include all of them. Be as specific as possibl
             }
     
     def find_similar_products(self, analysis_result: Dict[str, Any]) -> List[Dict[str, Any]]:
-        """Find similar products in catalog based on image analysis"""
-        search_results = []
-        
-        # Extract search terms from analysis
-        search_terms = analysis_result.get("search_terms", [])
+        """Find similar products in catalog based on image analysis using Pinecone vector search"""
+
+        # Build a comprehensive search query from the image analysis
+        search_query_parts = []
+
+        # Extract information from detected products
         detected_products = analysis_result.get("products_detected", [])
-        
-        # Search for each detected product
         for product in detected_products:
             product_type = product.get("type", "")
             brand = product.get("brand", "")
             color = product.get("color", "")
+            style = product.get("style", "")
             use_case = product.get("use_case", "")
-            
-            # Search by product type/category
+            features = product.get("features", [])
+
+            # Build descriptive query
             if product_type:
-                type_results = self.catalog.text_search(product_type)
-                search_results.extend(type_results)
-            
-            # Search by brand if detected
+                search_query_parts.append(product_type)
             if brand:
-                brand_results = self.catalog.search_by_brand(brand)
-                search_results.extend(brand_results)
-            
-            # Search by use case
+                search_query_parts.append(brand)
+            if color:
+                search_query_parts.append(color)
+            if style:
+                search_query_parts.append(style)
             if use_case:
-                use_case_results = self.catalog.search_by_use_case(use_case)
-                search_results.extend(use_case_results)
-        
-        # Search using extracted terms
-        for term in search_terms:
-            if term:
-                term_results = self.catalog.text_search(term)
-                search_results.extend(term_results)
-        
-        # Remove duplicates and rank by relevance
-        unique_results = self._remove_duplicates(search_results)
-        ranked_results = self._rank_by_visual_similarity(unique_results, analysis_result)
-        
+                search_query_parts.append(f"for {use_case}")
+            if features:
+                search_query_parts.extend(features[:3])  # Top 3 features
+
+        # Add search terms
+        search_terms = analysis_result.get("search_terms", [])
+        search_query_parts.extend(search_terms)
+
+        # Fallback to description if no specific terms
+        if not search_query_parts:
+            description = analysis_result.get("description", "")
+            search_query_parts.append(description)
+
+        # Combine into natural language query for semantic search
+        search_query = " ".join(search_query_parts)
+
+        # Use Pinecone vector search for semantic matching
+        search_results = self.vector_search.search_products(
+            query=search_query,
+            max_results=10  # Get more results for re-ranking
+        )
+
+        # Re-rank by visual similarity to detected features
+        ranked_results = self._rank_by_visual_similarity(search_results, analysis_result)
+
         return ranked_results[:5]  # Return top 5 matches
     
     def _remove_duplicates(self, products: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

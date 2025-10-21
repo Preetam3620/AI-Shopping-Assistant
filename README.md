@@ -42,8 +42,8 @@ Experience Rufus in action! Upload product images, ask for recommendations, and 
 ### 📸 **Image-Based Product Discovery**
 - Upload product images to find similar items
 - GPT-4o vision analysis for detailed product understanding
-- Visual similarity matching across catalog
 - Structured feature extraction (brand, color, style, type)
+- Semantic vector search for visual matching
 
 **Examples:**
 ```
@@ -77,17 +77,20 @@ graph TD
     C -->|Conversation| D[Conversation Handler]
     C -->|Text Search| E[Text Search Handler]
     C -->|Image Search| F[Image Search Handler]
-    
-    E --> G[Product Search]
-    G --> H[Response Generation]
-    
-    F --> I[Image Analysis]
-    I --> J[Feature Extraction]
-    J --> K[Similarity Matching]
-    K --> H
-    
-    D --> H
-    H --> L[User Response]
+
+    E --> G[Query Embedding]
+    G --> H[Pinecone Vector Search]
+
+    F --> K[GPT-4o Vision Analysis]
+    K --> L[Feature Extraction]
+    L --> M[Query Embedding]
+    M --> H
+
+    H --> I[Ranking & Diversification]
+    I --> J[Response Generation]
+
+    D --> J
+    J --> N[User Response]
 ```
 
 ### Core Components
@@ -371,7 +374,7 @@ AI-Shopping-Assistant/
 ├── scripts/                        # Setup scripts
 │   └── index_products_to_pinecone.py  # One-time Pinecone indexing
 ├── utils/                          # Utility functions
-│   └── catalog.py                  # Catalog operations & search
+│   └── catalog.py                  # Catalog data loading & product lookup
 ├── gradio_app.py                   # Web UI interface
 ├── rufus_commerce_agent.py         # CLI interface
 ├── api.py                          # REST API with FastAPI
@@ -428,4 +431,4 @@ Each product includes:
 
 ---
 
-*Built using LangGraph, OpenAI GPT-4o, and FastAPI*
+*Built using LangGraph, OpenAI GPT-4o, Pinecone Vector Database, and FastAPI*
