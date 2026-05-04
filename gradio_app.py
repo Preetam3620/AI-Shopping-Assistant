@@ -111,7 +111,7 @@ custom_css = """
 
 # Create the Gradio interface
 def create_interface():
-    with gr.Blocks(css=custom_css, title="Rufus - AI Shopping Assistant") as demo:
+    with gr.Blocks(css=custom_css, title="Rufus - AI Shopping Assistant", theme=gr.themes.Default()) as demo:
         
         gr.HTML("""
         <div style="text-align: center; margin-bottom: 20px;">
@@ -131,9 +131,8 @@ def create_interface():
                 )
                 
                 with gr.Column(scale=1):
-                    image_upload = gr.File(
+                    image_upload = gr.Image(
                         label="Upload Product Image",
-                        file_types=["image"],
                         type="filepath"
                     )
                     
