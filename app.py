@@ -15,5 +15,7 @@ from gradio_app import create_interface
 # Create the interface
 demo = create_interface()
 
+from gradio_app import custom_css
+
 # Launch the app - Hugging Face Spaces will handle the server configuration
-demo.launch()
+demo.launch(theme=gr.themes.Default(), css=custom_css)

@@ -111,7 +111,7 @@ custom_css = """
 
 # Create the Gradio interface
 def create_interface():
-    with gr.Blocks(css=custom_css, title="Rufus - AI Shopping Assistant", theme=gr.themes.Default()) as demo:
+    with gr.Blocks(title="Rufus - AI Shopping Assistant") as demo:
         
         gr.HTML("""
         <div style="text-align: center; margin-bottom: 20px;">
@@ -126,7 +126,6 @@ def create_interface():
                     height=500,
                     label="Chat with Rufus",
                     show_label=True,
-                    type='messages',
                     scale=3
                 )
                 
@@ -225,11 +224,13 @@ def main():
     
     print("🌐 Launching Gradio interface...")
     demo.launch(
-        server_name="0.0.0.0",  # Allow external access
+        server_name="0.0.0.0",
         server_port=7860,
-        share=False,  # Set to True to create public link
+        share=False,
         show_error=True,
-        quiet=False
+        quiet=False,
+        theme=gr.themes.Default(),
+        css=custom_css
     )
 
 if __name__ == "__main__":
